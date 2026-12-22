@@ -479,6 +479,7 @@ details.admin { box-shadow: none; background: transparent; border-style: dashed;
 .num .up { color: var(--green); }
 .num .down { color: var(--red); }
 @media (max-width: 900px) {
-  #marketsTable th, #marketsTable td { padding: 10px 7px; }
-  .market-level { font-size: 14px; }
+  #marketsTable th, #marketsTable td { padding: 10px 5px; font-size: 12.5px; }
+  #marketsTable .small { font-size: 11px; }
+  #marketsTable .market-level { font-size: 13px; }
 }
