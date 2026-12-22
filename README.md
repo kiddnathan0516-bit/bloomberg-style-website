@@ -141,6 +141,19 @@ npm run eval                # real accuracy test on all 23 demo documents
 `20/21 documents auto-filed correctly, 3 sent to human review (2/2 ambiguous ones caught), 0 misfiled. 5/5 junk emails ignored.`
 and saves full details to `eval-results/`.
 
+## Markets page
+
+The **Markets** page shows eight indicators (S&P 500, Nasdaq, 10- and 2-year Treasury yields, federal funds
+rate, CPI, unemployment, WTI oil) with their percent change on the day and week. No API key is needed.
+
+- **Sources:** index and oil prices come from Yahoo Finance (unofficial, so it falls back to FRED if refused);
+  everything else comes from FRED. FRED's rates are normally published one business day late.
+- **When it updates:** `netlify/functions/markets-daily.mts` saves the numbers every weekday at 22:30 UTC, and
+  opening the page downloads them again if they are more than 15 minutes old.
+- **CPI and unemployment** are published monthly, so they show the change from the prior month instead
+  (for CPI, the seasonally adjusted change in prices).
+- `npm run markets` prints the same table in the terminal.
+
 ## Demo data and tricky cases
 
 `python3 seed/generate.py` regenerates everything in `seed/data/`. You don't need to run it, because the

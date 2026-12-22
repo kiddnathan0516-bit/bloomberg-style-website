@@ -94,7 +94,7 @@ function traceHtml(trace) {
 }
 
 // ---------- routing ----------
-const TITLES = { dashboard: "Dashboard", inbox: "Inbox", files: "Sorted Files", review: "Review Queue", activity: "Activity & Digest", accuracy: "Accuracy Test" };
+const TITLES = { dashboard: "Dashboard", markets: "Markets", inbox: "Inbox", files: "Sorted Files", review: "Review Queue", activity: "Activity & Digest", accuracy: "Accuracy Test" };
 function greeting() {
   const h = new Date().getHours();
   const part = h < 12 ? "Good morning" : h < 18 ? "Good afternoon" : "Good evening";
@@ -110,6 +110,7 @@ function show() {
   $("#viewSub").textContent = SUBTITLES[v] ? SUBTITLES[v]() : "";
   render();
   if (v === "accuracy") loadEval();
+  if (v === "markets") loadMarkets();
 }
 window.addEventListener("hashchange", () => { $("#drawer").classList.add("hidden"); show(); });
 
@@ -480,6 +481,42 @@ const VERDICT = {
   safe_review: ["amber", "Sent to review (safe)"], misfiled: ["red", "MISFILED"], not_processed: ["gray", "Not processed"],
 };
 const namesIn = (t) => String(t).replace(/P-[A-Z]+/g, (id) => personName(id));
+// ---------- markets ----------
+const num = (n) => n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const signed = (n, unit, digits = 2) => {
+  const s = Math.abs(n).toLocaleString("en-US", { minimumFractionDigits: digits, maximumFractionDigits: digits });
+  return `${Number(s) === 0 ? "" : n > 0 ? "+" : "−"}${s}${unit}`;
+};
+// Dates arrive as YYYY-MM-DD; format them as that exact day in every time zone.
+const marketDate = (d, opts = { month: "short", day: "numeric" }) => new Date(d).toLocaleDateString("en-US", { ...opts, timeZone: "UTC" });
+function changeCell(c, kind) {
+  if (!c) return '<td class="num muted">–</td>';
+  const main = signed(c.pct, "%");
+  const dir = !/^[+−]/.test(main) ? "" : c.pct > 0 ? "up" : "down";
+  const abs = kind === "rate" ? signed(c.abs * 100, " bp", 0) : signed(c.abs, "");
+  return `<td class="num" title="Compared with ${marketDate(c.since)}"><b class="${dir}">${main}</b><div class="muted small">${abs}</div></td>`;
+}
+function marketRow(r) {
+  const monthly = r.kind === "cpi" || r.kind === "unemployment";
+  const level = r.value == null ? "Unavailable" : r.kind === "price" ? `${r.id === "oil" ? "$" : ""}${num(r.value)}` : `${r.value.toFixed(monthly ? 1 : 2)}%`;
+  const changes = monthly
+    ? `<td class="num" colspan="2">${r.month ? `${r.kind === "cpi" ? `Prices ${signed(r.month.pct, "%", 1)}` : signed(r.month.abs, " pt", 1)} from ${marketDate(r.month.since, { month: "short" })}` : "–"}<div class="muted small">Published monthly</div></td>`
+    : changeCell(r.day, r.kind) + changeCell(r.week, r.kind);
+  const asOf = r.asOf ? marketDate(r.asOf, monthly ? { month: "short", year: "numeric" } : undefined) : "–";
+  return `<tr><td><b>${esc(r.name)}</b><div class="muted small">${esc(r.why)}</div></td>
+    <td class="num market-level">${level}</td>${changes}
+    <td>${asOf}<div class="muted small">${esc(r.source || "")}</div>${r.stale ? '<span class="pill amber">Not updated</span>' : ""}</td></tr>`;
+}
+async function loadMarkets() {
+  try {
+    const m = await api("markets");
+    $("#marketsTable tbody").innerHTML = m.rows.map(marketRow).join("");
+    $("#marketsNote").textContent = `Downloaded ${fmtTime(m.fetchedAt)}. Day compares with the previous reading, week with 7 days earlier. 1 bp = 0.01 percentage point.`;
+  } catch (e) {
+    toast(e.message, true);
+  }
+}
+
 async function loadEval() {
   try {
     const ev = await api("eval");

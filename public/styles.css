@@ -472,3 +472,14 @@ details.admin { box-shadow: none; background: transparent; border-style: dashed;
   .file-row, .section-head ~ .file-row, .person-card .file-row:has(.tag) { grid-template-columns: 36px minmax(0, 1fr); }
   .fr-date, .fr-by, .file-row .tag { display: none; }
 }
+
+/* markets */
+.table .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.market-level { font-size: 16px; font-weight: 700; }
+.num .up { color: var(--green); }
+.num .down { color: var(--red); }
+@media (max-width: 900px) {
+  #marketsTable th, #marketsTable td { padding: 10px 5px; font-size: 12.5px; }
+  #marketsTable .small { font-size: 11px; }
+  #marketsTable .market-level { font-size: 13px; }
+}
