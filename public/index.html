@@ -19,6 +19,7 @@
     </div>
     <nav id="nav">
       <a href="#dashboard" data-view="dashboard"><span class="nav-l"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h8V3H3zM13 21h8V11h-8zM3 21h8v-6H3zM13 3v6h8V3z"/></svg>Dashboard</span></a>
+      <a href="#markets" data-view="markets"><span class="nav-l"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>Markets</span></a>
       <a href="#inbox" data-view="inbox"><span class="nav-l"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>Inbox</span> <span class="count" id="c-inbox"></span></a>
       <a href="#files" data-view="files"><span class="nav-l"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>Sorted Files</span> <span class="count" id="c-files"></span></a>
       <a href="#review" data-view="review"><span class="nav-l"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Review Queue</span> <span class="count warn" id="c-review"></span></a>
@@ -92,6 +93,17 @@
           <ol id="liveLog" class="live-log"></ol>
         </div>
       </details>
+    </section>
+
+    <!-- MARKETS -->
+    <section id="view-markets" class="view hidden">
+      <div class="card flush">
+        <table class="table" id="marketsTable">
+          <thead><tr><th>Indicator</th><th class="num">Latest</th><th class="num">Day</th><th class="num">Week</th><th>As of</th></tr></thead>
+          <tbody><tr><td colspan="5" class="muted">Loading…</td></tr></tbody>
+        </table>
+      </div>
+      <p class="muted" id="marketsNote"></p>
     </section>
 
     <!-- INBOX -->

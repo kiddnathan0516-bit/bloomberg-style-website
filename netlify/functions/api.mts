@@ -15,6 +15,7 @@ import {
 } from "../../lib/pipeline.js";
 import { evaluate } from "../../lib/evaluate.js";
 import { HOUSEHOLDS } from "../../lib/directory.js";
+import { getMarkets } from "../../lib/markets.js";
 import { MODEL } from "../../lib/llm.js";
 import { PublicError } from "../../lib/errors.js";
 import demoEmails from "../../seed/data/demo-emails.json" with { type: "json" };
@@ -92,6 +93,7 @@ export default async (req: Request) => {
         });
       }
       if (route === "directory") return json(HOUSEHOLDS);
+      if (route === "markets") return json(await getMarkets());
       if (route === "eval") return json(evaluate(await loadState()));
       if (route.startsWith("pdf/")) {
         const id = decodeURIComponent(route.slice(4));

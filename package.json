@@ -7,7 +7,8 @@
   "scripts": {
     "seed": "python3 seed/generate.py",
     "typecheck": "tsc --noEmit",
-    "test": "tsx scripts/test-offline.ts",
+    "test": "tsx scripts/test-markets.ts && tsx scripts/test-offline.ts",
+    "markets": "tsx scripts/markets.ts",
     "eval": "tsx scripts/eval.ts",
     "build": "rm -rf public/demo-pdfs && cp -r seed/data/pdfs public/demo-pdfs && cp seed/data/demo-emails.json public/demo-emails.json && sed -i \"s/__BUILD__/$(date +%s)/g\" public/index.html",
     "dev": "tsx scripts/dev-server.ts"
